@@ -1,0 +1,46 @@
+# Xcode
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/project.xcworkspace/
+*.pbxuser
+!*.xcodeproj/project.pbxuser
+*.mode1v3
+!*.xcodeproj/project.mode1v3
+*.mode2v3
+!*.xcodeproj/project.mode2v3
+*.perspectivev3
+!*.xcodeproj/project.perspectivev3
+xcuserdata/
+*.moved-aside
+DerivedData/
+*.hmap
+*.ipa
+*.xcuserstate
+.swiftpm/
+
+# Build
+build/
+*.o
+*.LinkFileList
+*.modulemap
+
+# Dependencies
+Packages/
+.build/
+
+# OS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# IDE
+*.swp
+*~.nib
+*.idea/
+*.vscode/
+
+# Sensitive
+*.p12
+*.mobileprovision
+*.cer
