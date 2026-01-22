@@ -1,9 +1,4 @@
-//
-//  GravitasApp.swift
-//  Gravitas
-//
-//  Created by Rodrigo Flores on 21-01-26.
-//
+// MARK: - GravitasApp.swift
 
 import SwiftUI
 import SwiftData
@@ -12,12 +7,18 @@ import SwiftData
 struct GravitasApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            Gym.self
         ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+        let modelConfiguration = ModelConfiguration(
+            schema: schema,
+            isStoredInMemoryOnly: false
+        )
 
         do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
+            return try ModelContainer(
+                for: schema,
+                configurations: [modelConfiguration]
+            )
         } catch {
             fatalError("Could not create ModelContainer: \(error)")
         }
