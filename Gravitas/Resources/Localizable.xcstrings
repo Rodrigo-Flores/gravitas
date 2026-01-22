@@ -1,0 +1,375 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "-0.075r" : {
+
+    },
+    "(" : {
+
+    },
+    ")" : {
+
+    },
+    "%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%lld%%" : {
+
+    },
+    "+" : {
+
+    },
+    "×" : {
+
+    },
+    "× %lld" : {
+
+    },
+    "=" : {
+
+    },
+    "~%lld reps" : {
+
+    },
+    "0" : {
+
+    },
+    "0.1" : {
+
+    },
+    "1" : {
+
+    },
+    "1 rep" : {
+
+    },
+    "1RM" : {
+
+    },
+    "Add plates" : {
+
+    },
+    "Apply" : {
+
+    },
+    "Apply to Playground" : {
+
+    },
+    "Barbell" : {
+
+    },
+    "barBuilder.mode.playground" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playground"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo Libre"
+          }
+        }
+      }
+    },
+    "barBuilder.mode.recommend" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recommend"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recomendar"
+          }
+        }
+      }
+    },
+    "barBuilder.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bar Builder"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Armador de Barra"
+          }
+        }
+      }
+    },
+    "bodyWeight.source.health" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From Apple Health"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desde Apple Salud"
+          }
+        }
+      }
+    },
+    "bodyWeight.source.temporary" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temporary Override"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso Temporal"
+          }
+        }
+      }
+    },
+    "bodyWeight.title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Body Weight"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso Corporal"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+
+    },
+    "Cannot achieve exact weight with available plates" : {
+
+    },
+    "Clear" : {
+
+    },
+    "Custom" : {
+
+    },
+    "Custom Bar Weight" : {
+
+    },
+    "Done" : {
+
+    },
+    "Estimated 1RM" : {
+
+    },
+    "Formula" : {
+
+    },
+    "gym.inventory" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plate Inventory"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inventario de Discos"
+          }
+        }
+      }
+    },
+    "gym.title" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gym"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gimnasio"
+          }
+        }
+      }
+    },
+    "High reps may reduce accuracy" : {
+
+    },
+    "kg" : {
+
+    },
+    "KG" : {
+
+    },
+    "LB" : {
+
+    },
+    "Load per side" : {
+
+    },
+    "oneRepMax.reps" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repetitions"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repeticiones"
+          }
+        }
+      }
+    },
+    "oneRepMax.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One Rep Max"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repetición Máxima"
+          }
+        }
+      }
+    },
+    "oneRepMax.weight" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weight"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peso"
+          }
+        }
+      }
+    },
+    "Plates per side" : {
+
+    },
+    "tab.barBuilder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bar Builder"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Armador de Barra"
+          }
+        }
+      }
+    },
+    "tab.oneRepMax" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1RM Calculator"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculadora 1RM"
+          }
+        }
+      }
+    },
+    "Target weight" : {
+
+    },
+    "Total Weight" : {
+
+    },
+    "Training Zones" : {
+
+    },
+    "Unit" : {
+
+    },
+    "unit.kg" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kg"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kg"
+          }
+        }
+      }
+    },
+    "unit.lb" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lbs"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lbs"
+          }
+        }
+      }
+    },
+    "Use %@" : {
+
+    },
+    "Using %@" : {
+
+    }
+  },
+  "version" : "1.0"
+}
