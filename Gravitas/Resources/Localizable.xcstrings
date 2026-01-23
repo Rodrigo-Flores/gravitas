@@ -10,12 +10,22 @@
     ")" : {
 
     },
-    "%@ %@" : {
+    "%@%@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "%1$@ %2$@"
+            "value" : "%1$@%2$@"
+          }
+        }
+      }
+    },
+    "%@%@ x%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$@ x%3$lld"
           }
         }
       }
@@ -27,9 +37,6 @@
 
     },
     "×" : {
-
-    },
-    "× %lld" : {
 
     },
     "=" : {
@@ -53,6 +60,9 @@
     "1RM" : {
 
     },
+    "About" : {
+
+    },
     "Add plates" : {
 
     },
@@ -60,6 +70,12 @@
 
     },
     "Apply to Playground" : {
+
+    },
+    "Available Plates" : {
+
+    },
+    "Bar" : {
 
     },
     "Barbell" : {
@@ -165,7 +181,7 @@
     "Cancel" : {
 
     },
-    "Cannot achieve exact weight with available plates" : {
+    "Cannot calculate with available plates" : {
 
     },
     "Clear" : {
@@ -183,8 +199,94 @@
     "Estimated 1RM" : {
 
     },
+    "Exact match" : {
+
+    },
+    "Exact weight not possible" : {
+
+    },
     "Formula" : {
 
+    },
+    "formula.reason.default" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "General purpose formula for strength estimation."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formula de proposito general para estimacion de fuerza."
+          }
+        }
+      }
+    },
+    "formula.reason.highReps" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wathan is recommended for 11-15 reps where other formulas lose accuracy."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wathan es recomendada para 11-15 reps donde otras formulas pierden precision."
+          }
+        }
+      }
+    },
+    "formula.reason.lowReps" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brzycki is most accurate for sets of 1-6 repetitions."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brzycki es mas precisa para series de 1-6 repeticiones."
+          }
+        }
+      }
+    },
+    "formula.reason.moderateReps" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Epley works best for moderate rep ranges of 7-10."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Epley funciona mejor para rangos moderados de 7-10 reps."
+          }
+        }
+      }
+    },
+    "formula.reason.veryHighReps" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Very high reps (15+) reduce accuracy. Consider testing with fewer reps."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reps muy altas (15+) reducen la precision. Considera probar con menos reps."
+          }
+        }
+      }
     },
     "gym.inventory" : {
       "extractionState" : "stale",
@@ -230,9 +332,6 @@
 
     },
     "LB" : {
-
-    },
-    "Load per side" : {
 
     },
     "oneRepMax.reps" : {
@@ -368,6 +467,12 @@
 
     },
     "Using %@" : {
+
+    },
+    "Warm-up Plan" : {
+
+    },
+    "x %lld" : {
 
     }
   },
