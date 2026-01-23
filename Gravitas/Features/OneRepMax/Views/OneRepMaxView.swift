@@ -22,18 +22,7 @@ struct OneRepMaxView: View {
                         warningBanner
                     }
                     
-                    // Formula Display
-                    if viewModel.canCalculate {
-                        MathFormulaView(
-                            formula: viewModel.selectedFormula,
-                            weight: viewModel.weight,
-                            reps: viewModel.reps,
-                            result: viewModel.oneRepMax
-                        )
-                        .transition(.opacity.combined(with: .scale(scale: 0.95)))
-                    }
-                    
-                    // Formula Selector
+                    // Formula Selector (with info button)
                     formulaSelector
                     
                     // Result Section
@@ -42,7 +31,7 @@ struct OneRepMaxView: View {
                             .transition(.opacity.combined(with: .move(edge: .bottom)))
                     }
                     
-                    // Percentage Table
+                    // Percentage Table (3x4 grid)
                     if !viewModel.percentageTable.isEmpty {
                         percentageTableSection
                             .transition(.opacity)
@@ -60,8 +49,19 @@ struct OneRepMaxView: View {
                     Button("Done") {
                         focusedField = nil
                     }
-                    .fontWeight(.semibold)
+                    .font(.headline)
+                    .foregroundStyle(.cyan)
                 }
+            }
+            .sheet(isPresented: $viewModel.showingFormulaInfo) {
+                FormulaInfoView(
+                    formula: viewModel.selectedFormula,
+                    weight: viewModel.weight,
+                    reps: viewModel.reps,
+                    result: viewModel.oneRepMax,
+                    recommendationReason: viewModel.formulaRecommendationReason
+                )
+                .presentationDetents([.medium, .large])
             }
         }
     }
@@ -98,6 +98,7 @@ struct OneRepMaxView: View {
                             .keyboardType(.decimalPad)
                             .font(.title2.monospacedDigit())
                             .multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity)
                             .focused($focusedField, equals: .weight)
                         
                         Button {
@@ -127,6 +128,7 @@ struct OneRepMaxView: View {
                         .keyboardType(.numberPad)
                         .font(.title2.monospacedDigit())
                         .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity)
                         .focused($focusedField, equals: .reps)
                         .padding()
                         .glassBackground()
@@ -169,22 +171,35 @@ struct OneRepMaxView: View {
     }
     
     private func formulaChip(_ formula: OneRepMaxFormula) -> some View {
-        Button {
-            viewModel.selectedFormula = formula
-        } label: {
-            Text(formula.name)
-                .font(.subheadline)
-                .fontWeight(viewModel.selectedFormula == formula ? .semibold : .regular)
-                .foregroundStyle(viewModel.selectedFormula == formula ? .white : .secondary)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
-                .background(
-                    viewModel.selectedFormula == formula
-                        ? Color.cyan.opacity(0.3)
-                        : Color.white.opacity(0.05)
-                )
-                .clipShape(Capsule())
+        HStack(spacing: 4) {
+            Button {
+                viewModel.selectedFormula = formula
+            } label: {
+                Text(formula.name)
+                    .font(.subheadline)
+                    .fontWeight(viewModel.selectedFormula == formula ? .semibold : .regular)
+                    .foregroundStyle(viewModel.selectedFormula == formula ? .white : .secondary)
+            }
+            
+            // Info button (only for selected formula)
+            if viewModel.selectedFormula == formula {
+                Button {
+                    viewModel.showFormulaInfo()
+                } label: {
+                    Image(systemName: "info.circle")
+                        .font(.caption)
+                        .foregroundStyle(.cyan)
+                }
+            }
         }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .background(
+            viewModel.selectedFormula == formula
+                ? Color.cyan.opacity(0.3)
+                : Color.white.opacity(0.05)
+        )
+        .clipShape(Capsule())
     }
     
     // MARK: - Result Section
@@ -224,7 +239,7 @@ struct OneRepMaxView: View {
         .glassCard()
     }
     
-    // MARK: - Percentage Table
+    // MARK: - Percentage Table (3x4 Grid)
     
     private var percentageTableSection: some View {
         VStack(alignment: .leading, spacing: 16) {
