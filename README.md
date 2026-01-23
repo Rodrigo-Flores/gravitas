@@ -1,6 +1,6 @@
 # Gravitas
 
-A personal gym utility app built with Swift 6 / SwiftUI targeting iOS 18.2+.
+A personal gym utility app built with Swift 6 / SwiftUI targeting iOS 26.2+.
 
 ## Features
 
