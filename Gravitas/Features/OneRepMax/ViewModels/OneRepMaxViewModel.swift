@@ -12,6 +12,9 @@ final class OneRepMaxViewModel {
     var selectedFormula: OneRepMaxFormula = .epley
     var inputUnit: WeightUnit = .kilograms
     
+    // Formula info sheet
+    var showingFormulaInfo: Bool = false
+    
     // MARK: - Computed Properties
     
     var weight: Double? {
@@ -72,6 +75,24 @@ final class OneRepMaxViewModel {
         return OneRepMaxCalculator.currentZone(weight: weightKg, reps: reps, oneRepMax: oneRepMax)
     }
     
+    /// Formula recommendation reason (localized)
+    var formulaRecommendationReason: String {
+        guard let reps = reps else {
+            return String(localized: "formula.reason.default")
+        }
+        
+        switch reps {
+        case 1...6:
+            return String(localized: "formula.reason.lowReps")
+        case 7...10:
+            return String(localized: "formula.reason.moderateReps")
+        case 11...15:
+            return String(localized: "formula.reason.highReps")
+        default:
+            return String(localized: "formula.reason.veryHighReps")
+        }
+    }
+    
     // MARK: - Actions
     
     func useSuggestedFormula() {
@@ -85,18 +106,13 @@ final class OneRepMaxViewModel {
         repsInput = ""
     }
     
-    /// Toggle input unit and convert existing value
+    /// Toggle input unit WITHOUT converting existing value
+    /// Just changes the semantic meaning of the number
     func toggleInputUnit() {
-        guard let currentWeight = weight else {
-            inputUnit = inputUnit == .kilograms ? .pounds : .kilograms
-            return
-        }
-        
-        let newUnit: WeightUnit = inputUnit == .kilograms ? .pounds : .kilograms
-        let convertedValue = inputUnit.convert(currentWeight, to: newUnit)
-        
-        // Format with one decimal
-        weightInput = String(format: "%.1f", convertedValue)
-        inputUnit = newUnit
+        inputUnit = inputUnit == .kilograms ? .pounds : .kilograms
+    }
+    
+    func showFormulaInfo() {
+        showingFormulaInfo = true
     }
 }
