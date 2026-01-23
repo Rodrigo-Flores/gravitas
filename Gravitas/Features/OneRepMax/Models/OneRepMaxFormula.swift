@@ -112,7 +112,8 @@ enum OneRepMaxCalculator {
     
     /// Generate percentage table from a 1RM value with estimated reps
     static func percentageTable(from oneRepMax: Double) -> [(percentage: Int, weight: Double, estimatedReps: Int)] {
-        let percentages = [100, 95, 90, 85, 80, 75, 70, 65, 60, 55, 50]
+        // 12 cells for 3x4 grid: 100% down to 45%
+        let percentages = [100, 95, 90, 85, 80, 75, 70, 65, 60, 55, 50, 45]
         return percentages.map { percentage in
             let weight = oneRepMax * Double(percentage) / 100
             let reps = estimatedReps(forPercentage: percentage)
