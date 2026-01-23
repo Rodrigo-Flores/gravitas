@@ -10,18 +10,15 @@ struct BarBuilderView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 24) {
-                    // Mode Selector
                     modeSelector
-                    
-                    // Barbell Selector
                     barbellSelector
                     
-                    // Custom bar input sheet
                     if viewModel.showingCustomBarInput {
                         customBarInputSection
                     }
                     
-                    // Mode-specific content
+                    inventoryToggleSection
+                    
                     switch viewModel.mode {
                     case .playground:
                         playgroundContent
@@ -29,8 +26,11 @@ struct BarBuilderView: View {
                         recommendContent
                     }
                     
-                    // Total Display
                     totalDisplay
+                    
+                    if viewModel.mode == .recommend && viewModel.targetWeight != nil {
+                        warmupSection
+                    }
                 }
                 .padding()
             }
@@ -39,6 +39,8 @@ struct BarBuilderView: View {
             .animation(.easeInOut(duration: Constants.animationDuration), value: viewModel.mode)
             .animation(.easeInOut(duration: Constants.animationDuration), value: viewModel.platesPerSide.count)
             .animation(.easeInOut(duration: Constants.animationDuration), value: viewModel.showingCustomBarInput)
+            .animation(.easeInOut(duration: Constants.animationDuration), value: viewModel.showingInventoryToggles)
+            .animation(.easeInOut(duration: Constants.animationDuration), value: viewModel.showingWarmup)
             .scrollDismissesKeyboard(.interactively)
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
@@ -46,7 +48,8 @@ struct BarBuilderView: View {
                     Button("Done") {
                         isInputFocused = false
                     }
-                    .fontWeight(.semibold)
+                    .padding(.trailing, 16)
+                    .padding(.bottom, 8)
                 }
             }
         }
@@ -91,8 +94,6 @@ struct BarBuilderView: View {
                     ForEach(viewModel.availableBarbells) { barbell in
                         barbellChip(barbell)
                     }
-                    
-                    // Custom bar button
                     customBarButton
                 }
             }
@@ -186,16 +187,106 @@ struct BarBuilderView: View {
         .glassCard()
     }
     
+    // MARK: - Inventory Toggle Section
+    
+    private var inventoryToggleSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                viewModel.toggleInventorySection()
+            } label: {
+                HStack {
+                    Text("Available Plates")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    
+                    Spacer()
+                    
+                    Image(systemName: viewModel.showingInventoryToggles ? "chevron.up" : "chevron.down")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            
+            if viewModel.showingInventoryToggles {
+                // Unit tabs for inventory display
+                HStack(spacing: 0) {
+                    inventoryUnitTab(.kilograms)
+                    inventoryUnitTab(.pounds)
+                }
+                .background(Color.white.opacity(0.05))
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+                
+                LazyVGrid(columns: [
+                    GridItem(.flexible()),
+                    GridItem(.flexible()),
+                    GridItem(.flexible()),
+                    GridItem(.flexible())
+                ], spacing: 8) {
+                    ForEach(viewModel.platesForInventoryDisplay) { plate in
+                        plateToggle(plate)
+                    }
+                }
+            }
+        }
+        .padding()
+        .glassCard()
+    }
+    
+    private func inventoryUnitTab(_ unit: WeightUnit) -> some View {
+        Button {
+            viewModel.inventoryDisplayUnit = unit
+        } label: {
+            Text(unit == .kilograms ? "KG" : "LB")
+                .font(.caption)
+                .fontWeight(viewModel.inventoryDisplayUnit == unit ? .bold : .regular)
+                .foregroundStyle(viewModel.inventoryDisplayUnit == unit ? .white : .secondary)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+                .background(
+                    viewModel.inventoryDisplayUnit == unit
+                        ? Color.cyan.opacity(0.3)
+                        : Color.clear
+                )
+        }
+    }
+    
+    private func plateToggle(_ plate: Plate) -> some View {
+        let isEnabled = viewModel.isPlateEnabled(plate)
+        
+        return Button {
+            viewModel.togglePlateEnabled(plate)
+        } label: {
+            VStack(spacing: 4) {
+                Circle()
+                    .fill(plate.color.swiftUIColor)
+                    .frame(width: 20, height: 20)
+                    // Accessibility: grayscale + opacity for inactive
+                    .grayscale(isEnabled ? 0.0 : 1.0)
+                    .opacity(isEnabled ? 1.0 : 0.3)
+                
+                Text(plate.displayWeight)
+                    .font(.caption2.monospacedDigit())
+                    .foregroundStyle(isEnabled ? .white : .secondary)
+                    .opacity(isEnabled ? 1.0 : 0.5)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
+            .background(isEnabled ? Color.white.opacity(0.05) : Color.clear)
+            .clipShape(RoundedRectangle(cornerRadius: 8))
+            .overlay(
+                RoundedRectangle(cornerRadius: 8)
+                    .stroke(isEnabled ? Color.clear : Color.white.opacity(0.1), lineWidth: 1)
+            )
+        }
+    }
+    
     // MARK: - Playground Content
     
     private var playgroundContent: some View {
         VStack(spacing: 16) {
-            // Current plates display
             if !viewModel.platesPerSide.isEmpty {
                 currentPlatesView
             }
-            
-            // Plate picker
             platePicker
         }
     }
@@ -238,7 +329,7 @@ struct BarBuilderView: View {
                 Circle()
                     .fill(plate.color.swiftUIColor)
                     .frame(width: 8, height: 8)
-                Text("\(plate.displayWeight) \(plate.unit.symbol)")
+                Text("\(plate.displayWeight)\(plate.unit.symbol)")
                     .font(.caption)
             }
             .padding(.horizontal, 10)
@@ -274,7 +365,7 @@ struct BarBuilderView: View {
                 GridItem(.flexible()),
                 GridItem(.flexible())
             ], spacing: 8) {
-                ForEach(viewModel.availablePlates) { plate in
+                ForEach(viewModel.enabledPlatesForAdd) { plate in
                     plateButton(plate)
                 }
             }
@@ -305,7 +396,6 @@ struct BarBuilderView: View {
     
     private var recommendContent: some View {
         VStack(spacing: 16) {
-            // Target weight input
             HStack {
                 TextField("Target weight", text: $viewModel.targetWeightInput)
                     .keyboardType(.decimalPad)
@@ -325,57 +415,218 @@ struct BarBuilderView: View {
             .padding()
             .glassBackground()
             
-            // Recommendations
-            if let recs = viewModel.recommendations {
-                recommendationsView(recs)
-            } else if viewModel.targetWeight != nil {
-                Text("Cannot achieve exact weight with available plates")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    .padding()
+            if let smart = viewModel.smartRecommendations {
+                smartRecommendationsView(smart)
             }
         }
     }
     
-    private func recommendationsView(_ recommendations: [PlateRecommendation]) -> some View {
+    private func smartRecommendationsView(_ result: SmartPlateResult) -> some View {
+        VStack(spacing: 16) {
+            if let exact = result.exact {
+                exactMatchView(exact)
+            } else if result.needsAlternatives {
+                alternativesView(floor: result.floor, ceiling: result.ceiling)
+            } else {
+                Text("Cannot calculate with available plates")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+    
+    private func exactMatchView(_ recommendations: [PlateRecommendation]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Load per side")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            HStack {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(.green)
+                Text("Exact match")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
             
             ForEach(recommendations) { rec in
-                HStack {
-                    Circle()
-                        .fill(rec.plate.color.swiftUIColor)
-                        .frame(width: 12, height: 12)
-                    
-                    Text("\(rec.plate.displayWeight) \(rec.plate.unit.symbol)")
-                        .font(.subheadline)
-                    
-                    Spacer()
-                    
-                    Text("× \(rec.countPerSide)")
-                        .font(.subheadline.monospacedDigit())
-                        .foregroundStyle(.secondary)
-                }
+                plateRecommendationRow(rec)
             }
             
             Button {
-                viewModel.applyRecommendations()
+                viewModel.applyRecommendations(recommendations)
             } label: {
                 Text("Apply to Playground")
-                    .font(.subheadline)
-                    .fontWeight(.semibold)
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(Color.cyan.opacity(0.3))
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
             }
-            .foregroundStyle(.white)
+            .buttonStyle(.primary)
         }
         .padding()
         .glassCard()
+    }
+    
+    private func alternativesView(floor: PlateAlternative?, ceiling: PlateAlternative?) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.yellow)
+                Text("Exact weight not possible")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            
+            if let floor = floor {
+                alternativeCard(
+                    title: "Floor",
+                    subtitle: floor.differenceFormatted,
+                    weight: floor.formattedWeight,
+                    recommendations: floor.recommendations,
+                    color: .orange
+                )
+            }
+            
+            if let ceiling = ceiling {
+                alternativeCard(
+                    title: "Ceiling",
+                    subtitle: ceiling.differenceFormatted,
+                    weight: ceiling.formattedWeight,
+                    recommendations: ceiling.recommendations,
+                    color: .blue
+                )
+            }
+        }
+        .padding()
+        .glassCard()
+    }
+    
+    private func alternativeCard(
+        title: String,
+        subtitle: String,
+        weight: String,
+        recommendations: [PlateRecommendation],
+        color: Color
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(title)
+                    .font(.caption)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(color)
+                
+                Text(subtitle)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                
+                Spacer()
+                
+                Text(weight)
+                    .font(.subheadline)
+                    .fontWeight(.bold)
+            }
+            
+            ForEach(recommendations) { rec in
+                plateRecommendationRow(rec)
+            }
+            
+            Button {
+                viewModel.applyRecommendations(recommendations)
+            } label: {
+                Text("Use \(title)")
+                    .font(.caption)
+            }
+            .buttonStyle(.secondary)
+        }
+        .padding()
+        .background(color.opacity(0.1))
+        .clipShape(RoundedRectangle(cornerRadius: 8))
+    }
+    
+    private func plateRecommendationRow(_ rec: PlateRecommendation) -> some View {
+        HStack {
+            Circle()
+                .fill(rec.plate.color.swiftUIColor)
+                .frame(width: 10, height: 10)
+            
+            // Include unit in display
+            Text("\(rec.plate.displayWeight)\(rec.plate.unit.symbol)")
+                .font(.caption)
+            
+            Spacer()
+            
+            Text("x \(rec.countPerSide)")
+                .font(.caption.monospacedDigit())
+                .foregroundStyle(.secondary)
+        }
+    }
+    
+    // MARK: - Warm-up Section
+    
+    private var warmupSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                viewModel.toggleWarmup()
+            } label: {
+                HStack {
+                    Image(systemName: "flame.fill")
+                        .foregroundStyle(.orange)
+                    Text("Warm-up Plan")
+                        .font(.subheadline)
+                        .fontWeight(.semibold)
+                    
+                    Spacer()
+                    
+                    Image(systemName: viewModel.showingWarmup ? "chevron.up" : "chevron.down")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .foregroundStyle(.white)
+            
+            if viewModel.showingWarmup {
+                ForEach(viewModel.warmupSets) { set in
+                    warmupSetRow(set)
+                }
+            }
+        }
+        .padding()
+        .glassCard()
+    }
+    
+    private func warmupSetRow(_ set: WarmupSet) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(set.percentage == 0 ? "Bar" : "\(set.percentage)%")
+                    .font(.caption)
+                    .fontWeight(.bold)
+                    .foregroundStyle(.cyan)
+                    .frame(width: 40, alignment: .leading)
+                
+                Text(set.formattedWeight)
+                    .font(.subheadline.monospacedDigit())
+                    .fontWeight(.medium)
+                
+                Spacer()
+                
+                Text(set.rpeLabel)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+            
+            if let recs = set.recommendations, !recs.isEmpty {
+                HStack(spacing: 6) {
+                    ForEach(recs) { rec in
+                        HStack(spacing: 2) {
+                            Circle()
+                                .fill(rec.plate.color.swiftUIColor)
+                                .frame(width: 6, height: 6)
+                            // Include unit in warm-up display
+                            Text("\(rec.plate.displayWeight)\(rec.plate.unit.symbol) x\(rec.countPerSide)")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+        }
+        .padding(.vertical, 8)
+        .padding(.horizontal, 12)
+        .background(Color.white.opacity(0.03))
+        .clipShape(RoundedRectangle(cornerRadius: 6))
     }
     
     // MARK: - Total Display
@@ -390,7 +641,6 @@ struct BarBuilderView: View {
                 .font(.system(size: 32, weight: .bold, design: .rounded))
                 .foregroundStyle(.cyan)
             
-            // Show current bar
             Text(viewModel.selectedBarbell.isCustom 
                 ? "Custom bar: \(viewModel.selectedBarbell.displayWeight)"
                 : viewModel.selectedBarbell.name)
